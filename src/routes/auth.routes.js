@@ -80,4 +80,17 @@ router.post('/select-role', authRequired, validate(selectRoleSchema), authContro
  */
 router.get('/roles', authRequired, authController.listRoles);
 
+/**
+ * @openapi
+ * /auth/health:
+ *   get:
+ *     tags: [Auth]
+ *     summary: Health check del router de auth
+ *     responses:
+ *       200: { description: Router operativo }
+ */
+router.get('/health', (req, res) => {
+  res.json({ success: true, message: 'Auth router operativo' });
+});
+
 module.exports = router;

@@ -7,27 +7,47 @@ API REST del sistema PQRS — Node.js + Express + Sequelize + MySQL.
 - Node.js >= 18
 - MySQL / MariaDB con la base `pqrs_system` volcada
 
-## Instalación
+## Setup inicial (solo una vez)
 
-1. `npm install`
-2. Copiar `.env.example` a `.env` y ajustar credenciales reales + `JWT_SECRET` (32+ chars)
-3. `npm run dev`
-4. Verificar: `http://localhost:3000/api/v1/health`
+```bash
+npm run migrate:mru       # migra module_role_user a user_role_id
+npm run add:is-internal   # agrega is_internal a pqrs_response
+npm run fix:seed          # ajusta contraseñas de desarrollo (admin/juan → admin123)
+```
 
-## Scripts
+## Ejecutar
 
-| Comando | Descripción |
-|---|---|
-| `npm run dev` | Servidor en modo desarrollo (nodemon) |
-| `npm start` | Servidor en modo producción |
+```bash
+npm run dev      # desarrollo (nodemon)
+npm start        # producción
+```
+
+- API: `http://localhost:3000/api/v1`
+- Swagger: `http://localhost:3000/api-docs`
+- Health: `http://localhost:3000/api/v1/health`
+
+## Endpoints (v1)
+
+### Auth
+
+| Método | Ruta | Auth | Descripción |
+|---|---|---|---|
+| POST | `/api/v1/auth/login` | público | Login → JWT |
+| GET | `/api/v1/auth/me` | Bearer | Perfil + rol activo |
+| GET | `/api/v1/auth/roles` | Bearer | Roles del usuario |
+| POST | `/api/v1/auth/select-role` | Bearer | Cambiar rol activo |
 
 ## Estado
 
 - [x] 1.1 Estructura y archivos base
-- [ ] 1.2 Config (env + database)
-- [ ] 1.3 app.js + server.js (health check)
-- [ ] 1.4 Ajustes BD (is_internal + user_role_id)
-- [ ] 1.5 Modelos Sequelize
-- [ ] 1.6 Utils + middlewares base
-- [ ] 1.7 Auth (login, me, select-role)
-- [ ] 1.8 Swagger + Postman + fix-seed
+- [x] 1.2 Config (env + database)
+- [x] 1.3 app.js + server.js + /health
+- [x] 1.4 Ajustes BD (is_internal + user_role_id)
+- [x] 1.5 Modelos Sequelize
+- [x] 1.6 Utils + middlewares base
+- [x] 1.7 Auth completo
+- [x] 1.8 Swagger + Postman + fix-seed
+
+## Postman
+
+Importar `postman/PQRS.postman_collection.json`. Ejecutar `Login admin` primero (guarda el token).
