@@ -6,8 +6,8 @@
   "scripts": {
     "dev": "nodemon src/server.js",
     "start": "node src/server.js",
+    "db:migrate": "C:\\xampp\\mysql\\bin\\mysql.exe -u root pqrs_system < db\\pqrs_system_2.sql",
     "add:is-internal": "node scripts/add-is-internal.js",
-    "migrate:mru": "node scripts/migrate-module-role-user.js",
     "fix:seed": "node scripts/fix-seed.js"
   },
   "keywords": ["pqrs", "express", "sequelize", "mysql", "jwt"],
