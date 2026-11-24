@@ -5,6 +5,7 @@ const cors = require('cors');
 const morgan = require('morgan');
 const env = require('./config/env');
 const sequelize = require('./config/database');
+const apiRoutes = require('./routes');
 const notFound = require('./middlewares/notFound');
 const errorHandler = require('./middlewares/errorHandler');
 
@@ -23,11 +24,14 @@ app.get('/', (req, res) => {
     success: true,
     message: 'PQRS API',
     version: '1.0.0',
-    endpoints: { health: `${env.API_PREFIX}/health` },
+    endpoints: {
+      health: `${env.API_PREFIX}/health`,
+      auth: `${env.API_PREFIX}/auth`,
+    },
   });
 });
 
-// Health
+// Health global (con estado de BD)
 app.get(`${env.API_PREFIX}/health`, async (req, res) => {
   let dbStatus = 'desconectada';
   try {
@@ -48,7 +52,10 @@ app.get(`${env.API_PREFIX}/health`, async (req, res) => {
   });
 });
 
-// 404 y error handler extraídos
+// Rutas de la API (auth y las que vengan)
+app.use(env.API_PREFIX, apiRoutes);
+
+// 404 y errores
 app.use(notFound);
 app.use(errorHandler);
 
