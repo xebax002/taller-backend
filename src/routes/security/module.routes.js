@@ -1,12 +1,12 @@
-// src/routes/module.routes.js
+// src/routes/security/module.routes.js
 const { Router } = require('express');
-const { authRequired } = require('../middlewares/auth.middleware');
-const { permissionRequired } = require('../middlewares/permission.middleware');
-const { validate } = require('../middlewares/validate.middleware');
+const { authRequired } = require('../../middlewares/auth.middleware');
+const { permissionRequired } = require('../../middlewares/permission.middleware');
+const { validate } = require('../../middlewares/validate.middleware');
 const {
   createModuleSchema, updateModuleSchema,
-} = require('../validators/module.validator');
-const ctl = require('../controllers/security/module.controller');
+} = require('../../validators/module.validator');
+const ctl = require('../../controllers/security/module.controller');
 
 const router = Router();
 
