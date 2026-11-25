@@ -1,4 +1,3 @@
-// src/routes/security/index.js
 module.exports = {
   catalog: require('./catalog.routes'),
   role: require('./role.routes'),

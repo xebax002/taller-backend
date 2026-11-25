@@ -1,4 +1,3 @@
-// src/middlewares/auth.middleware.js
 const { verifyToken } = require('../utils/jwt');
 const { fail } = require('../utils/response');
 

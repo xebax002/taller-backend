@@ -1,4 +1,3 @@
-// src/services/role.service.js
 const { Module, Permission, RoleModulePermission } = require('../models');
 
 /**

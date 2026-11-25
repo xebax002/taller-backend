@@ -1,4 +1,3 @@
-// src/validators/pqrsResponse.validator.js
 const { z } = require('zod');
 
 const createResponseSchema = z.object({

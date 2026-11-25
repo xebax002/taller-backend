@@ -1,4 +1,3 @@
-// src/validators/role.validator.js
 const { z } = require('zod');
 
 const createRoleSchema = z.object({

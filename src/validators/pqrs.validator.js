@@ -1,4 +1,3 @@
-// src/validators/pqrs.validator.js
 const { z } = require('zod');
 
 // --- Crear PQRS ---

@@ -1,4 +1,3 @@
-// src/config/swagger.js
 const swaggerJsdoc = require('swagger-jsdoc');
 const env = require('./env');
 
@@ -86,7 +85,7 @@ const options = {
     },
     security: [{ bearerAuth: [] }],
     paths: {
-      // ================= AUTH =================
+      
       '/auth/login': {
         post: {
           tags: ['Auth'],
@@ -102,7 +101,7 @@ const options = {
         post: { tags: ['Auth'], summary: 'Cambiar rol activo', requestBody: { content: { 'application/json': { schema: { type: 'object', properties: { user_role_id: { type: 'integer' } } } } } }, responses: { 200: { description: 'OK' } } },
       },
   
-      // ================= CATÁLOGOS =================
+      
       '/catalogs/permissions': { get: { tags: ['Catálogos'], summary: 'Listar permisos', responses: { 200: { description: 'OK' } } } },
       '/catalogs/modules': { get: { tags: ['Catálogos'], summary: 'Listar módulos', responses: { 200: { description: 'OK' } } } },
       '/catalogs/user-status': { get: { tags: ['Catálogos'], summary: 'Estados de usuario', responses: { 200: { description: 'OK' } } } },
@@ -110,7 +109,7 @@ const options = {
       '/catalogs/pqrs-types': { get: { tags: ['Catálogos'], summary: 'Tipos de PQRS', responses: { 200: { description: 'OK' } } } },
       '/catalogs/pqrs-status': { get: { tags: ['Catálogos'], summary: 'Estados de PQRS', responses: { 200: { description: 'OK' } } } },
 
-      // ================= ROLES =================
+      
       '/roles': {
         get: { tags: ['Roles'], summary: 'Listar roles', responses: { 200: { description: 'OK' } } },
         post: { tags: ['Roles'], summary: 'Crear rol', requestBody: { content: { 'application/json': { schema: { type: 'object', properties: { name: { type: 'string' }, description: { type: 'string' } } } } } }, responses: { 201: { description: 'Creado' } } },
@@ -128,7 +127,7 @@ const options = {
         delete: { tags: ['Roles'], summary: 'Revocar permiso', parameters: [{ name: 'id', in: 'path', required: true, schema: { type: 'integer' } }, { name: 'rmpId', in: 'path', required: true, schema: { type: 'integer' } }], responses: { 200: { description: 'OK' } } },
       },
 
-      // ================= USUARIOS =================
+      
       '/users': {
         get: { tags: ['Usuarios'], summary: 'Listar usuarios', responses: { 200: { description: 'OK' } } },
         post: { tags: ['Usuarios'], summary: 'Crear usuario', responses: { 201: { description: 'Creado' } } },
@@ -150,7 +149,7 @@ const options = {
         put: { tags: ['Perfiles'], summary: 'Editar perfil del usuario', parameters: [{ name: 'id', in: 'path', required: true, schema: { type: 'integer' } }], responses: { 200: { description: 'OK' } } },
       },
 
-      // ================= PERFILES =================
+      
       '/profiles': { get: { tags: ['Perfiles'], summary: 'Listar perfiles', responses: { 200: { description: 'OK' } } } },
       '/profiles/me': {
         get: { tags: ['Perfiles'], summary: 'Mi perfil', responses: { 200: { description: 'OK' } } },
@@ -158,7 +157,7 @@ const options = {
       },
       '/profiles/{id}': { get: { tags: ['Perfiles'], summary: 'Detalle de perfil', parameters: [{ name: 'id', in: 'path', required: true, schema: { type: 'integer' } }], responses: { 200: { description: 'OK' } } } },
 
-      // ================= MÓDULOS =================
+      
       '/modules': {
         get: { tags: ['Módulos'], summary: 'Listar módulos', responses: { 200: { description: 'OK' } } },
         post: { tags: ['Módulos'], summary: 'Crear módulo', responses: { 201: { description: 'Creado' } } },
@@ -169,7 +168,7 @@ const options = {
         delete: { tags: ['Módulos'], summary: 'Eliminar módulo', parameters: [{ name: 'id', in: 'path', required: true, schema: { type: 'integer' } }], responses: { 200: { description: 'OK' } } },
       },
 
-      // ================= PQRS =================
+      
       '/pqrs': {
         get: { tags: ['PQRS'], summary: 'Listar PQRS', parameters: [{ name: 'page', in: 'query', schema: { type: 'integer', default: 1 } }, { name: 'limit', in: 'query', schema: { type: 'integer', default: 10 } }, { name: 'q', in: 'query', schema: { type: 'string' } }], responses: { 200: { description: 'OK' } } },
         post: { tags: ['PQRS'], summary: 'Radicar PQRS', requestBody: { required: true, content: { 'application/json': { schema: { $ref: '#/components/schemas/PqrsCreateRequest' } } } }, responses: { 201: { description: 'Creado' } } },
@@ -181,14 +180,14 @@ const options = {
       '/pqrs/{id}/status': { patch: { tags: ['PQRS'], summary: 'Cambiar estado', parameters: [{ name: 'id', in: 'path', required: true, schema: { type: 'integer' } }], responses: { 200: { description: 'OK' } } } },
       '/pqrs/{id}/assign': { patch: { tags: ['PQRS'], summary: 'Asignar funcionario', parameters: [{ name: 'id', in: 'path', required: true, schema: { type: 'integer' } }], responses: { 200: { description: 'OK' } } } },
   
-      // ================= RESPUESTAS =================
+      
       '/pqrs/{id}/responses': {
         get: { tags: ['Respuestas'], summary: 'Hilo de respuestas', parameters: [{ name: 'id', in: 'path', required: true, schema: { type: 'integer' } }], responses: { 200: { description: 'OK' } } },
         post: { tags: ['Respuestas'], summary: 'Crear respuesta/nota interna', parameters: [{ name: 'id', in: 'path', required: true, schema: { type: 'integer' } }], requestBody: { required: true, content: { 'application/json': { schema: { $ref: '#/components/schemas/ResponseCreateRequest' } } } }, responses: { 201: { description: 'Creado' } } },
       },
     },
   },
-  apis: [], // Al definir paths manualmente, no necesitamos leer comentarios
+  apis: [], 
 };
 
 module.exports = swaggerJsdoc(options);

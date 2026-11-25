@@ -1,4 +1,3 @@
-// src/routes/index.js
 const { Router } = require('express');
 const authRoutes = require('./auth.routes');
 const security = require('./security');

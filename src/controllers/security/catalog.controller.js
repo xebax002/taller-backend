@@ -1,4 +1,3 @@
-// src/controllers/security/catalog.controller.js
 const {
   Permission, Module, UserStatus, DocumentType, PqrsType, PqrsStatus,
 } = require('../../models');

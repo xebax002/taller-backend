@@ -1,4 +1,3 @@
-// src/services/user.service.js
 const {
   User, UserRole, Role, UserStatus, Profile, DocumentType,
 } = require('../models');

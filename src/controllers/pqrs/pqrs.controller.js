@@ -1,13 +1,10 @@
-// src/controllers/pqrs/pqrs.controller.js
 const { Op, Sequelize } = require('sequelize');
 const {
   sequelize, Pqrs, PqrsType, PqrsStatus, User, UserRole, Role,
 } = require('../../models');
 const { ok, fail } = require('../../utils/response');
 
-/* ============================================================
- * Helpers
- * ============================================================ */
+
 
 /** Genera el siguiente tracking_number de forma atómica (PQRS-YYYY-NNNNN). */
 async function generateTrackingNumber(transaction) {
@@ -51,9 +48,7 @@ function formatPqrs(p) {
   };
 }
 
-/* ============================================================
- * GET /pqrs (Listar)
- * ============================================================ */
+
 async function list(req, res, next) {
   try {
     const { page, limit, pqrs_status_id, pqrs_type_id, assigned_to, q, sort, order } = req.query;
@@ -103,9 +98,7 @@ async function list(req, res, next) {
   } catch (err) { return next(err); }
 }
 
-/* ============================================================
- * GET /pqrs/:id
- * ============================================================ */
+
 async function getOne(req, res, next) {
   try {
     const id = Number(req.params.id);
@@ -122,9 +115,7 @@ async function getOne(req, res, next) {
   } catch (err) { return next(err); }
 }
 
-/* ============================================================
- * POST /pqrs (Crear/Radicar)
- * ============================================================ */
+
 async function create(req, res, next) {
   const t = await sequelize.transaction();
   try {
@@ -157,9 +148,7 @@ async function create(req, res, next) {
   }
 }
 
-/* ============================================================
- * PATCH /pqrs/:id/status
- * ============================================================ */
+
 async function changeStatus(req, res, next) {
   try {
     const id = Number(req.params.id);
@@ -182,9 +171,7 @@ async function changeStatus(req, res, next) {
   } catch (err) { return next(err); }
 }
 
-/* ============================================================
- * PATCH /pqrs/:id/assign
- * ============================================================ */
+
 async function assign(req, res, next) {
   try {
     const id = Number(req.params.id);
@@ -209,9 +196,7 @@ async function assign(req, res, next) {
   } catch (err) { return next(err); }
 }
 
-/* ============================================================
- * DELETE /pqrs/:id
- * ============================================================ */
+
 async function remove(req, res, next) {
   try {
     const id = Number(req.params.id);

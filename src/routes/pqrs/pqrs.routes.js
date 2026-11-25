@@ -1,4 +1,3 @@
-// src/routes/pqrs/pqrs.routes.js
 const { Router } = require('express');
 const { authRequired } = require('../../middlewares/auth.middleware');
 const { permissionRequired } = require('../../middlewares/permission.middleware');
@@ -40,7 +39,7 @@ router.patch('/:id/assign',
 router.delete('/:id',
   authRequired, permissionRequired('PQRS', 'delete'), ctl.remove);
 
-/* ===== Responses (hilo de conversación) ===== */
+
 router.get('/:id/responses',
   authRequired, permissionRequired('PQRS', 'view'), responseCtl.list);
 

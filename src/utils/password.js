@@ -1,4 +1,3 @@
-// src/utils/password.js
 const bcrypt = require('bcryptjs');
 
 const SALT_ROUNDS = 10;

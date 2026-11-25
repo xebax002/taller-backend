@@ -1,4 +1,3 @@
-// src/middlewares/notFound.js
 const { fail } = require('../utils/response');
 
 function notFound(req, res) {

@@ -1,4 +1,3 @@
-// src/middlewares/permission.middleware.js
 const { Module, Permission, RoleModulePermission, UserRole } = require('../models');
 const { fail } = require('../utils/response');
 

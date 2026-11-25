@@ -1,4 +1,3 @@
-// src/routes/auth.routes.js
 const { Router } = require('express');
 const { authRequired } = require('../middlewares/auth.middleware');
 const { validate } = require('../middlewares/validate.middleware');

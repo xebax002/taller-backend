@@ -1,4 +1,3 @@
-// src/routes/security/catalog.routes.js
 const { Router } = require('express');
 const { authRequired } = require('../../middlewares/auth.middleware');
 const { permissionRequired } = require('../../middlewares/permission.middleware');

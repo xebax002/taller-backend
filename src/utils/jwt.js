@@ -1,4 +1,3 @@
-// src/utils/jwt.js
 const jwt = require('jsonwebtoken');
 const env = require('../config/env');
 

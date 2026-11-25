@@ -1,4 +1,3 @@
-// src/controllers/security/module.controller.js
 const { Op } = require('sequelize');
 const {
   Module, RoleModulePermission, Role,

@@ -1,4 +1,3 @@
-// src/validators/profile.validator.js
 const { z } = require('zod');
 
 // Editar perfil completo (admin o el propio usuario)
