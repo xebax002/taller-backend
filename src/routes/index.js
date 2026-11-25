@@ -3,6 +3,7 @@ const { Router } = require('express');
 const authRoutes = require('./auth.routes');
 const catalogRoutes = require('./catalog.routes');
 const roleRoutes = require('./role.routes');
+const userRoutes = require('./user.routes');
 
 const router = Router();
 
@@ -13,5 +14,6 @@ router.get('/health', (req, res) => {
 router.use('/auth', authRoutes);
 router.use('/catalogs', catalogRoutes);
 router.use('/roles', roleRoutes);
+router.use('/users', userRoutes);
 
 module.exports = router;
