@@ -6,7 +6,9 @@ const { validate } = require('../../middlewares/validate.middleware');
 const {
   createPqrsSchema, changeStatusSchema, assignPqrsSchema, listQuerySchema,
 } = require('../../validators/pqrs.validator');
+const { createResponseSchema } = require('../../validators/pqrsResponse.validator');
 const ctl = require('../../controllers/pqrs/pqrs.controller');
+const responseCtl = require('../../controllers/pqrs/response.controller');
 
 const router = Router();
 
@@ -37,5 +39,13 @@ router.patch('/:id/assign',
 // Eliminar
 router.delete('/:id',
   authRequired, permissionRequired('PQRS', 'delete'), ctl.remove);
+
+/* ===== Responses (hilo de conversación) ===== */
+router.get('/:id/responses',
+  authRequired, permissionRequired('PQRS', 'view'), responseCtl.list);
+
+router.post('/:id/responses',
+  authRequired, permissionRequired('PQRS', 'view'),
+  validate(createResponseSchema), responseCtl.create);
 
 module.exports = router;

@@ -526,6 +526,67 @@
             "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
             "url": "{{baseUrl}}/pqrs/1"
           }
+        },
+        {
+          "name": "Responses",
+          "item": [
+            {
+              "name": "Listar respuestas (juan - ciudadano)",
+              "request": {
+                "method": "GET",
+                "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+                "url": "{{baseUrl}}/pqrs/{{pqrsId}}/responses"
+              }
+            },
+            {
+              "name": "juan responde (público)",
+              "request": {
+                "method": "POST",
+                "header": [
+                  { "key": "Content-Type", "value": "application/json" },
+                  { "key": "Authorization", "value": "Bearer {{token}}" }
+                ],
+                "body": { "mode": "raw", "raw": "{\"message\":\"Adjunto el pantallazo del error, por favor revisar.\"}" },
+                "url": "{{baseUrl}}/pqrs/{{pqrsId}}/responses"
+              }
+            },
+            {
+              "name": "admin responde (público)",
+              "request": {
+                "method": "POST",
+                "header": [
+                  { "key": "Content-Type", "value": "application/json" },
+                  { "key": "Authorization", "value": "Bearer {{token}}" }
+                ],
+                "body": { "mode": "raw", "raw": "{\"message\":\"Hemos recibido tu caso, lo estamos revisando.\"}" },
+                "url": "{{baseUrl}}/pqrs/{{pqrsId}}/responses"
+              }
+            },
+            {
+              "name": "admin nota interna",
+              "request": {
+                "method": "POST",
+                "header": [
+                  { "key": "Content-Type", "value": "application/json" },
+                  { "key": "Authorization", "value": "Bearer {{token}}" }
+                ],
+                "body": { "mode": "raw", "raw": "{\"message\":\"Revisar logs del servidor. Posible bug en facturación.\",\"is_internal\":1}" },
+                "url": "{{baseUrl}}/pqrs/{{pqrsId}}/responses"
+              }
+            },
+            {
+              "name": "juan intenta nota interna (403)",
+              "request": {
+                "method": "POST",
+                "header": [
+                  { "key": "Content-Type", "value": "application/json" },
+                  { "key": "Authorization", "value": "Bearer {{token}}" }
+                ],
+                "body": { "mode": "raw", "raw": "{\"message\":\"Mi nota interna\",\"is_internal\":1}" },
+                "url": "{{baseUrl}}/pqrs/{{pqrsId}}/responses"
+              }
+            }
+          ]
         }
       ]
     }
