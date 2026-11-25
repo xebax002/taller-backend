@@ -1,57 +1,30 @@
-﻿# PQRS Backend
+# Sistema PQRS - Backend Node.js
 
-API REST del sistema PQRS — Node.js + Express + Sequelize + MySQL.
+API básica para el sistema de PQRS (Peticiones, Quejas, Reclamos y Sugerencias) hecha con Node.js, Express y MySQL.
 
 ## Requisitos
+* Node.js v18 o superior
+* MySQL / MariaDB (XAMPP)
 
-- Node.js >= 18
-- MySQL / MariaDB con la base `pqrs_system` volcada
+## Pasos para iniciar el proyecto
+1. Instalar librerías:
+   ```bash
+   npm install
+   ```
+2. Iniciar el servidor:
+   ```bash
+   npm run dev
+   ```
+3. Documentación interactiva:
+   `http://localhost:3000/api-docs`
 
-## Setup inicial (solo una vez)
+## Usuarios de prueba
+* **admin** / clave: `admin123` (acceso a todo)
+* **juan** / clave: `admin123` (usuario básico)
+* **carlos** / clave: `carlos123` (gestor de PQRS)
 
-```bash
-npm run db:migrate        # crea role_module_permission y migra permisos
-npm run add:is-internal   # agrega is_internal a pqrs_response
-npm run fix:seed          # ajusta contraseñas de desarrollo (admin/juan → admin123)
-```
-
-## Ejecutar
-
-```bash
-npm run dev      # desarrollo (nodemon)
-npm start        # producción
-```
-
-- API: `http://localhost:3000/api/v1`
-- Swagger: `http://localhost:3000/api-docs`
-- Health: `http://localhost:3000/api/v1/health`
-
-## Endpoints (v1)
-
-### Auth
-
-| Método | Ruta | Auth | Descripción |
-|---|---|---|---|
-| POST | `/api/v1/auth/login` | público | Login → JWT |
-| GET | `/api/v1/auth/me` | Bearer | Perfil + rol activo |
-| GET | `/api/v1/auth/roles` | Bearer | Roles del usuario |
-| POST | `/api/v1/auth/select-role` | Bearer | Cambiar rol activo |
-
-## Esquema de permisos
-
-Los permisos se otorgan **al rol**, no al usuario. Fuente de verdad: `role_module_permission`.
-
-- `role_module_permission(role_id, module_id, permission_id)` — permisos del rol.
-- Un usuario hereda todos los permisos de su rol activo.
-- Si un usuario necesita permisos distintos, se le asigna otro rol.
-- `module_role_user` fue eliminada (obsoleta).
-
-### Reset del esquema
-
-```bash
-npm run db:migrate   # ejecuta db/pqrs_system_2.sql (idempotente)
-```
-
-## Postman
-
-Importar `postman/PQRS.postman_collection.json`. Ejecutar `Login admin` primero (guarda el token).
+## Rutas principales
+* Autenticación: `/api/v1/auth/login`
+* PQRS: `/api/v1/pqrs`
+* Respuestas: `/api/v1/pqrs/:id/responses`
+* Usuarios y Roles: `/api/v1/users`, `/api/v1/roles`

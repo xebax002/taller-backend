@@ -4,14 +4,38 @@
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
-    { "key": "baseUrl", "value": "http://localhost:3000/api/v1" },
-    { "key": "token", "value": "" },
-    { "key": "roleId", "value": "6" },
-    { "key": "rmpId", "value": "" },
-    { "key": "userId", "value": "2" },
-    { "key": "userRoleId", "value": "" },
-    { "key": "moduleId", "value": "" },
-    { "key": "pqrsId", "value": "" }
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000/api/v1"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "roleId",
+      "value": "6"
+    },
+    {
+      "key": "rmpId",
+      "value": ""
+    },
+    {
+      "key": "userId",
+      "value": "2"
+    },
+    {
+      "key": "userRoleId",
+      "value": ""
+    },
+    {
+      "key": "moduleId",
+      "value": ""
+    },
+    {
+      "key": "pqrsId",
+      "value": ""
+    }
   ],
   "item": [
     {
@@ -21,21 +45,44 @@
           "name": "Login admin",
           "request": {
             "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
-            "body": { "mode": "raw", "raw": "{\"username\":\"admin\",\"password\":\"admin123\"}" },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"username\":\"admin\",\"password\":\"admin123\"}"
+            },
             "url": "{{baseUrl}}/auth/login"
           },
-          "event": [{ "listen": "test", "script": { "exec": [
-            "const b = pm.response.json();",
-            "if (b.data && b.data.token) pm.collectionVariables.set('token', b.data.token);"
-          ]}}]
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const b = pm.response.json();",
+                  "if (b.data && b.data.token) pm.collectionVariables.set('token', b.data.token);"
+                ]
+              }
+            }
+          ]
         },
         {
           "name": "Login juan",
           "request": {
             "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
-            "body": { "mode": "raw", "raw": "{\"username\":\"juan\",\"password\":\"admin123\"}" },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"username\":\"juan\",\"password\":\"admin123\"}"
+            },
             "url": "{{baseUrl}}/auth/login"
           }
         },
@@ -43,7 +90,12 @@
           "name": "Me",
           "request": {
             "method": "GET",
-            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
             "url": "{{baseUrl}}/auth/me"
           }
         }
@@ -56,7 +108,12 @@
           "name": "Listar roles",
           "request": {
             "method": "GET",
-            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
             "url": "{{baseUrl}}/roles"
           }
         },
@@ -64,7 +121,12 @@
           "name": "Detalle rol",
           "request": {
             "method": "GET",
-            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
             "url": "{{baseUrl}}/roles/{{roleId}}"
           }
         },
@@ -73,26 +135,51 @@
           "request": {
             "method": "POST",
             "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{token}}" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
             ],
-            "body": { "mode": "raw", "raw": "{\"name\":\"tester\",\"description\":\"Rol de prueba\",\"is_active\":1}" },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"tester\",\"description\":\"Rol de prueba\",\"is_active\":1}"
+            },
             "url": "{{baseUrl}}/roles"
           },
-          "event": [{ "listen": "test", "script": { "exec": [
-            "const b = pm.response.json();",
-            "if (b.data && b.data.role && b.data.role.id) pm.collectionVariables.set('roleId', String(b.data.role.id));"
-          ]}}]
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const b = pm.response.json();",
+                  "if (b.data && b.data.role && b.data.role.id) pm.collectionVariables.set('roleId', String(b.data.role.id));"
+                ]
+              }
+            }
+          ]
         },
         {
           "name": "Editar rol",
           "request": {
             "method": "PUT",
             "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{token}}" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
             ],
-            "body": { "mode": "raw", "raw": "{\"description\":\"Rol de prueba (editado)\"}" },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"description\":\"Rol de prueba (editado)\"}"
+            },
             "url": "{{baseUrl}}/roles/{{roleId}}"
           }
         },
@@ -100,7 +187,12 @@
           "name": "Eliminar rol",
           "request": {
             "method": "DELETE",
-            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
             "url": "{{baseUrl}}/roles/{{roleId}}"
           }
         },
@@ -108,7 +200,12 @@
           "name": "Matriz de permisos del rol",
           "request": {
             "method": "GET",
-            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
             "url": "{{baseUrl}}/roles/{{roleId}}/permissions"
           }
         },
@@ -117,22 +214,43 @@
           "request": {
             "method": "POST",
             "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{token}}" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
             ],
-            "body": { "mode": "raw", "raw": "{\"module_id\":1,\"permission_id\":1}" },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"module_id\":1,\"permission_id\":1}"
+            },
             "url": "{{baseUrl}}/roles/{{roleId}}/permissions"
           },
-          "event": [{ "listen": "test", "script": { "exec": [
-            "const b = pm.response.json();",
-            "if (b.data && b.data.rmp_id) pm.collectionVariables.set('rmpId', String(b.data.rmp_id));"
-          ]}}]
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const b = pm.response.json();",
+                  "if (b.data && b.data.rmp_id) pm.collectionVariables.set('rmpId', String(b.data.rmp_id));"
+                ]
+              }
+            }
+          ]
         },
         {
           "name": "Revocar permiso",
           "request": {
             "method": "DELETE",
-            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
             "url": "{{baseUrl}}/roles/{{roleId}}/permissions/{{rmpId}}"
           }
         },
@@ -140,7 +258,12 @@
           "name": "juan intenta listar roles (403)",
           "request": {
             "method": "GET",
-            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
             "url": "{{baseUrl}}/roles"
           }
         }
@@ -153,7 +276,12 @@
           "name": "Listar usuarios",
           "request": {
             "method": "GET",
-            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
             "url": "{{baseUrl}}/users"
           }
         },
@@ -161,7 +289,12 @@
           "name": "Detalle usuario",
           "request": {
             "method": "GET",
-            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
             "url": "{{baseUrl}}/users/{{userId}}"
           }
         },
@@ -170,8 +303,14 @@
           "request": {
             "method": "POST",
             "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{token}}" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -179,20 +318,36 @@
             },
             "url": "{{baseUrl}}/users"
           },
-          "event": [{ "listen": "test", "script": { "exec": [
-            "const b = pm.response.json();",
-            "if (b.data && b.data.user && b.data.user.id) pm.collectionVariables.set('userId', String(b.data.user.id));"
-          ]}}]
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const b = pm.response.json();",
+                  "if (b.data && b.data.user && b.data.user.id) pm.collectionVariables.set('userId', String(b.data.user.id));"
+                ]
+              }
+            }
+          ]
         },
         {
           "name": "Editar usuario",
           "request": {
             "method": "PUT",
             "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{token}}" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
             ],
-            "body": { "mode": "raw", "raw": "{\"phone\":\"3009999999\"}" },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"phone\":\"3009999999\"}"
+            },
             "url": "{{baseUrl}}/users/{{userId}}"
           }
         },
@@ -201,10 +356,19 @@
           "request": {
             "method": "PATCH",
             "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{token}}" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
             ],
-            "body": { "mode": "raw", "raw": "{\"is_active\":0}" },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"is_active\":0}"
+            },
             "url": "{{baseUrl}}/users/{{userId}}/status"
           }
         },
@@ -213,10 +377,19 @@
           "request": {
             "method": "PATCH",
             "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{token}}" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
             ],
-            "body": { "mode": "raw", "raw": "{\"password\":\"newPassword123\"}" },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"password\":\"newPassword123\"}"
+            },
             "url": "{{baseUrl}}/users/{{userId}}/password"
           }
         },
@@ -224,7 +397,12 @@
           "name": "Listar roles de usuario",
           "request": {
             "method": "GET",
-            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
             "url": "{{baseUrl}}/users/{{userId}}/roles"
           }
         },
@@ -233,22 +411,43 @@
           "request": {
             "method": "POST",
             "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{token}}" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
             ],
-            "body": { "mode": "raw", "raw": "{\"role_id\":3}" },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"role_id\":3}"
+            },
             "url": "{{baseUrl}}/users/{{userId}}/roles"
           },
-          "event": [{ "listen": "test", "script": { "exec": [
-            "const b = pm.response.json();",
-            "if (b.data && b.data.user_role && b.data.user_role.id) pm.collectionVariables.set('userRoleId', String(b.data.user_role.id));"
-          ]}}]
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const b = pm.response.json();",
+                  "if (b.data && b.data.user_role && b.data.user_role.id) pm.collectionVariables.set('userRoleId', String(b.data.user_role.id));"
+                ]
+              }
+            }
+          ]
         },
         {
           "name": "Revocar rol a usuario",
           "request": {
             "method": "DELETE",
-            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
             "url": "{{baseUrl}}/users/{{userId}}/roles/{{userRoleId}}"
           }
         },
@@ -256,7 +455,12 @@
           "name": "Eliminar usuario",
           "request": {
             "method": "DELETE",
-            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
             "url": "{{baseUrl}}/users/{{userId}}"
           }
         }
@@ -269,7 +473,12 @@
           "name": "Listar perfiles",
           "request": {
             "method": "GET",
-            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
             "url": "{{baseUrl}}/profiles"
           }
         },
@@ -277,7 +486,12 @@
           "name": "Filtro q=juan",
           "request": {
             "method": "GET",
-            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
             "url": "{{baseUrl}}/profiles?q=juan"
           }
         },
@@ -285,7 +499,12 @@
           "name": "Detalle profile 1",
           "request": {
             "method": "GET",
-            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
             "url": "{{baseUrl}}/profiles/1"
           }
         },
@@ -293,7 +512,12 @@
           "name": "Perfil del usuario 2",
           "request": {
             "method": "GET",
-            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
             "url": "{{baseUrl}}/users/2/profile"
           }
         },
@@ -301,7 +525,12 @@
           "name": "Mi perfil (admin)",
           "request": {
             "method": "GET",
-            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
             "url": "{{baseUrl}}/profiles/me"
           }
         },
@@ -310,10 +539,19 @@
           "request": {
             "method": "PUT",
             "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{token}}" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
             ],
-            "body": { "mode": "raw", "raw": "{\"phone\":\"3111111111\"}" },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"phone\":\"3111111111\"}"
+            },
             "url": "{{baseUrl}}/profiles/me"
           }
         },
@@ -322,10 +560,19 @@
           "request": {
             "method": "PUT",
             "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{token}}" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
             ],
-            "body": { "mode": "raw", "raw": "{\"address\":\"Nueva dirección 123\"}" },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"address\":\"Nueva dirección 123\"}"
+            },
             "url": "{{baseUrl}}/users/2/profile"
           }
         },
@@ -333,7 +580,12 @@
           "name": "juan no puede listar perfiles (403)",
           "request": {
             "method": "GET",
-            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
             "url": "{{baseUrl}}/profiles"
           }
         }
@@ -346,7 +598,12 @@
           "name": "Listar módulos",
           "request": {
             "method": "GET",
-            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
             "url": "{{baseUrl}}/modules"
           }
         },
@@ -354,7 +611,12 @@
           "name": "Listar solo activos",
           "request": {
             "method": "GET",
-            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
             "url": "{{baseUrl}}/modules?is_active=1"
           }
         },
@@ -362,7 +624,12 @@
           "name": "Detalle módulo 5 (PQRS)",
           "request": {
             "method": "GET",
-            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
             "url": "{{baseUrl}}/modules/5"
           }
         },
@@ -371,26 +638,51 @@
           "request": {
             "method": "POST",
             "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{token}}" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
             ],
-            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Reportes\",\n  \"route\": \"#/reports\",\n  \"icon\": \"bi-graph-up\",\n  \"description\": \"Reportes del sistema\"\n}" },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Reportes\",\n  \"route\": \"#/reports\",\n  \"icon\": \"bi-graph-up\",\n  \"description\": \"Reportes del sistema\"\n}"
+            },
             "url": "{{baseUrl}}/modules"
           },
-          "event": [{ "listen": "test", "script": { "exec": [
-            "const b = pm.response.json();",
-            "if (b.data && b.data.module && b.data.module.id) pm.collectionVariables.set('moduleId', String(b.data.module.id));"
-          ]}}]
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const b = pm.response.json();",
+                  "if (b.data && b.data.module && b.data.module.id) pm.collectionVariables.set('moduleId', String(b.data.module.id));"
+                ]
+              }
+            }
+          ]
         },
         {
           "name": "Crear duplicado name → 409",
           "request": {
             "method": "POST",
             "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{token}}" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
             ],
-            "body": { "mode": "raw", "raw": "{\"name\":\"Reportes\",\"route\":\"#/reports2\"}" },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"Reportes\",\"route\":\"#/reports2\"}"
+            },
             "url": "{{baseUrl}}/modules"
           }
         },
@@ -399,10 +691,19 @@
           "request": {
             "method": "POST",
             "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{token}}" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
             ],
-            "body": { "mode": "raw", "raw": "{\"name\":\"Reportes2\",\"route\":\"#/reports\"}" },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"Reportes2\",\"route\":\"#/reports\"}"
+            },
             "url": "{{baseUrl}}/modules"
           }
         },
@@ -411,10 +712,19 @@
           "request": {
             "method": "PUT",
             "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{token}}" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
             ],
-            "body": { "mode": "raw", "raw": "{\"description\":\"Reportes v2\"}" },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"description\":\"Reportes v2\"}"
+            },
             "url": "{{baseUrl}}/modules/{{moduleId}}"
           }
         },
@@ -422,7 +732,12 @@
           "name": "Eliminar módulo Reportes",
           "request": {
             "method": "DELETE",
-            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
             "url": "{{baseUrl}}/modules/{{moduleId}}"
           }
         },
@@ -430,7 +745,12 @@
           "name": "Eliminar módulo PQRS (con permisos) → 409",
           "request": {
             "method": "DELETE",
-            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
             "url": "{{baseUrl}}/modules/5"
           }
         },
@@ -438,7 +758,12 @@
           "name": "juan intenta listar módulos → 403",
           "request": {
             "method": "GET",
-            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
             "url": "{{baseUrl}}/modules"
           }
         }
@@ -451,7 +776,12 @@
           "name": "Listar PQRS (Admin)",
           "request": {
             "method": "GET",
-            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
             "url": "{{baseUrl}}/pqrs?page=1&limit=10"
           }
         },
@@ -459,7 +789,12 @@
           "name": "Listar PQRS (juan)",
           "request": {
             "method": "GET",
-            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
             "url": "{{baseUrl}}/pqrs"
           }
         },
@@ -468,22 +803,43 @@
           "request": {
             "method": "POST",
             "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{token}}" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
             ],
-            "body": { "mode": "raw", "raw": "{\n  \"pqrs_type_id\": 2,\n  \"subject\": \"Falla en el sistema de facturación\",\n  \"description\": \"Al intentar descargar la factura del mes de octubre, el sistema arroja un error 500.\"\n}" },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"pqrs_type_id\": 2,\n  \"subject\": \"Falla en el sistema de facturación\",\n  \"description\": \"Al intentar descargar la factura del mes de octubre, el sistema arroja un error 500.\"\n}"
+            },
             "url": "{{baseUrl}}/pqrs"
           },
-          "event": [{ "listen": "test", "script": { "exec": [
-            "const b = pm.response.json();",
-            "if (b.data && b.data.pqrs && b.data.pqrs.id) pm.collectionVariables.set('pqrsId', String(b.data.pqrs.id));"
-          ]}}]
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const b = pm.response.json();",
+                  "if (b.data && b.data.pqrs && b.data.pqrs.id) pm.collectionVariables.set('pqrsId', String(b.data.pqrs.id));"
+                ]
+              }
+            }
+          ]
         },
         {
           "name": "Detalle PQRS",
           "request": {
             "method": "GET",
-            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
             "url": "{{baseUrl}}/pqrs/{{pqrsId}}"
           }
         },
@@ -492,10 +848,19 @@
           "request": {
             "method": "PATCH",
             "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{token}}" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
             ],
-            "body": { "mode": "raw", "raw": "{\"pqrs_status_id\": 2}" },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"pqrs_status_id\": 2}"
+            },
             "url": "{{baseUrl}}/pqrs/{{pqrsId}}/status"
           }
         },
@@ -504,10 +869,19 @@
           "request": {
             "method": "PATCH",
             "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{token}}" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
             ],
-            "body": { "mode": "raw", "raw": "{\"assigned_to\": 1}" },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"assigned_to\": 1}"
+            },
             "url": "{{baseUrl}}/pqrs/{{pqrsId}}/assign"
           }
         },
@@ -515,7 +889,12 @@
           "name": "Eliminar PQRS",
           "request": {
             "method": "DELETE",
-            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
             "url": "{{baseUrl}}/pqrs/{{pqrsId}}"
           }
         },
@@ -523,7 +902,12 @@
           "name": "juan intenta eliminar PQRS ajeno (403)",
           "request": {
             "method": "DELETE",
-            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
             "url": "{{baseUrl}}/pqrs/1"
           }
         },
@@ -534,7 +918,12 @@
               "name": "Listar respuestas (juan - ciudadano)",
               "request": {
                 "method": "GET",
-                "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
                 "url": "{{baseUrl}}/pqrs/{{pqrsId}}/responses"
               }
             },
@@ -543,10 +932,19 @@
               "request": {
                 "method": "POST",
                 "header": [
-                  { "key": "Content-Type", "value": "application/json" },
-                  { "key": "Authorization", "value": "Bearer {{token}}" }
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
                 ],
-                "body": { "mode": "raw", "raw": "{\"message\":\"Adjunto el pantallazo del error, por favor revisar.\"}" },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"message\":\"Adjunto el pantallazo del error, por favor revisar.\"}"
+                },
                 "url": "{{baseUrl}}/pqrs/{{pqrsId}}/responses"
               }
             },
@@ -555,10 +953,19 @@
               "request": {
                 "method": "POST",
                 "header": [
-                  { "key": "Content-Type", "value": "application/json" },
-                  { "key": "Authorization", "value": "Bearer {{token}}" }
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
                 ],
-                "body": { "mode": "raw", "raw": "{\"message\":\"Hemos recibido tu caso, lo estamos revisando.\"}" },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"message\":\"Hemos recibido tu caso, lo estamos revisando.\"}"
+                },
                 "url": "{{baseUrl}}/pqrs/{{pqrsId}}/responses"
               }
             },
@@ -567,10 +974,19 @@
               "request": {
                 "method": "POST",
                 "header": [
-                  { "key": "Content-Type", "value": "application/json" },
-                  { "key": "Authorization", "value": "Bearer {{token}}" }
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
                 ],
-                "body": { "mode": "raw", "raw": "{\"message\":\"Revisar logs del servidor. Posible bug en facturación.\",\"is_internal\":1}" },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"message\":\"Revisar logs del servidor. Posible bug en facturación.\",\"is_internal\":1}"
+                },
                 "url": "{{baseUrl}}/pqrs/{{pqrsId}}/responses"
               }
             },
@@ -579,10 +995,19 @@
               "request": {
                 "method": "POST",
                 "header": [
-                  { "key": "Content-Type", "value": "application/json" },
-                  { "key": "Authorization", "value": "Bearer {{token}}" }
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
                 ],
-                "body": { "mode": "raw", "raw": "{\"message\":\"Mi nota interna\",\"is_internal\":1}" },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"message\":\"Mi nota interna\",\"is_internal\":1}"
+                },
                 "url": "{{baseUrl}}/pqrs/{{pqrsId}}/responses"
               }
             }
