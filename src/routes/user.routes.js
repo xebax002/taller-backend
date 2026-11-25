@@ -11,6 +11,8 @@ const {
   assignRoleSchema,
 } = require('../validators/user.validator');
 const ctl = require('../controllers/security/user.controller');
+const profileCtl = require('../controllers/security/profile.controller');
+const { updateProfileSchema: updateProfileSchema2 } = require('../validators/profile.validator');
 
 const router = Router();
 
@@ -29,5 +31,9 @@ router.patch('/:id/password', authRequired, permissionRequired('Usuarios', 'edit
 router.get('/:id/roles', authRequired, permissionRequired('Usuarios', 'view'), ctl.listRoles);
 router.post('/:id/roles', authRequired, permissionRequired('Usuarios', 'edit'), validate(assignRoleSchema), ctl.assignRole);
 router.delete('/:id/roles/:urId', authRequired, permissionRequired('Usuarios', 'edit'), ctl.revokeRole);
+
+/* ===== Perfil del usuario ===== */
+router.get('/:id/profile', authRequired, permissionRequired('Perfiles', 'view'), profileCtl.getByUser);
+router.put('/:id/profile', authRequired, permissionRequired('Perfiles', 'edit'), validate(updateProfileSchema2), profileCtl.updateByUser);
 
 module.exports = router;

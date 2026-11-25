@@ -4,6 +4,7 @@ const authRoutes = require('./auth.routes');
 const catalogRoutes = require('./catalog.routes');
 const roleRoutes = require('./role.routes');
 const userRoutes = require('./user.routes');
+const profileRoutes = require('./profile.routes');
 
 const router = Router();
 
@@ -15,5 +16,6 @@ router.use('/auth', authRoutes);
 router.use('/catalogs', catalogRoutes);
 router.use('/roles', roleRoutes);
 router.use('/users', userRoutes);
+router.use('/profiles', profileRoutes);
 
 module.exports = router;
