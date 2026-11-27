@@ -1,3 +1,4 @@
+// src/middlewares/errorHandler.js
 const { ZodError } = require('zod');
 const { fail } = require('../utils/response');
 const env = require('../config/env');

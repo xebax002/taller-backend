@@ -1,3 +1,4 @@
+// src/server.js
 const app = require('./app');
 const sequelize = require('./config/database');
 const env = require('./config/env');

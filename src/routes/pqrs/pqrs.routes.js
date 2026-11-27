@@ -1,3 +1,4 @@
+// src/routes/pqrs/pqrs.routes.js
 const { Router } = require('express');
 const { authRequired } = require('../../middlewares/auth.middleware');
 const { permissionRequired } = require('../../middlewares/permission.middleware');
@@ -8,38 +9,48 @@ const {
 const { createResponseSchema } = require('../../validators/pqrsResponse.validator');
 const ctl = require('../../controllers/pqrs/pqrs.controller');
 const responseCtl = require('../../controllers/pqrs/response.controller');
+const statsCtl = require('../../controllers/pqrs/pqrsStats.controller');
 
 const router = Router();
 
-// Listar (con filtros)
+/* ============================================================
+ * IMPORTANTE: las rutas específicas van ANTES de las paramétricas (/:id).
+ * Si /:id está antes de /stats, "stats" cae en id y Number("stats")=NaN.
+ * ============================================================ */
+
+/* Stats (antes de /:id) */
+router.get('/stats',
+  authRequired, permissionRequired('PQRS', 'view'), statsCtl.stats);
+
+/* Listar */
 router.get('/',
   authRequired, permissionRequired('PQRS', 'view'),
   validate(listQuerySchema, 'query'), ctl.list);
 
-// Detalle
-router.get('/:id',
-  authRequired, permissionRequired('PQRS', 'view'), ctl.getOne);
-
-// Crear
+/* Crear */
 router.post('/',
   authRequired, permissionRequired('PQRS', 'create'),
   validate(createPqrsSchema), ctl.create);
 
-// Cambiar estado
+/* Detalle (paramétrica) */
+router.get('/:id',
+  authRequired, permissionRequired('PQRS', 'view'), ctl.getOne);
+
+/* Cambiar estado */
 router.patch('/:id/status',
   authRequired, permissionRequired('PQRS', 'edit'),
   validate(changeStatusSchema), ctl.changeStatus);
 
-// Asignar
+/* Asignar */
 router.patch('/:id/assign',
   authRequired, permissionRequired('PQRS', 'edit'),
   validate(assignPqrsSchema), ctl.assign);
 
-// Eliminar
+/* Eliminar */
 router.delete('/:id',
   authRequired, permissionRequired('PQRS', 'delete'), ctl.remove);
 
-
+/* Responses */
 router.get('/:id/responses',
   authRequired, permissionRequired('PQRS', 'view'), responseCtl.list);
 

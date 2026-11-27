@@ -1,3 +1,4 @@
+// src/controllers/security/role.controller.js
 const { Op } = require('sequelize');
 const {
   sequelize, Role, UserRole, Module, Permission, RoleModulePermission,
@@ -5,7 +6,9 @@ const {
 const { ok, fail } = require('../../utils/response');
 const { buildPermissionMatrix } = require('../../services/role.service');
 
-
+/* ============================================================
+ * CRUD Roles
+ * ============================================================ */
 
 /** GET /roles */
 async function list(req, res, next) {
@@ -129,7 +132,9 @@ async function remove(req, res, next) {
   } catch (err) { return next(err); }
 }
 
-
+/* ============================================================
+ * Permisos del rol (role_module_permission)
+ * ============================================================ */
 
 /** GET /roles/:id/permissions */
 async function listPermissions(req, res, next) {

@@ -1,3 +1,4 @@
+// src/controllers/security/user.controller.js
 const { Op } = require('sequelize');
 const {
   sequelize, User, UserRole, Role, UserStatus, Profile, DocumentType,
@@ -6,7 +7,9 @@ const { hashPassword } = require('../../utils/password');
 const { ok, fail } = require('../../utils/response');
 const { userDetailInclude, formatUser } = require('../../services/user.service');
 
-
+/* ============================================================
+ * Helpers internos
+ * ============================================================ */
 
 async function findUserOr404(id, res) {
   const user = await User.findByPk(id, { include: userDetailInclude() });
@@ -39,7 +42,9 @@ async function ensureUserRoleActive(user_id, role_id, { transaction } = {}) {
   return { user_role: created, created: true };
 }
 
-
+/* ============================================================
+ * Endpoints
+ * ============================================================ */
 
 /** GET /users */
 async function list(req, res, next) {
@@ -244,7 +249,9 @@ async function remove(req, res, next) {
   } catch (err) { return next(err); }
 }
 
-
+/* ============================================================
+ * Roles del usuario
+ * ============================================================ */
 
 /** GET /users/:id/roles */
 async function listRoles(req, res, next) {

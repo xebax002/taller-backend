@@ -1,3 +1,4 @@
+// src/controllers/security/profile.controller.js
 const { Op } = require('sequelize');
 const {
   Profile, User, UserStatus, DocumentType,
@@ -31,7 +32,9 @@ function formatProfile(p) {
   };
 }
 
-
+/* ============================================================
+ * Listado y detalle (requieren Perfiles+view)
+ * ============================================================ */
 
 /** GET /profiles */
 async function list(req, res, next) {
@@ -91,7 +94,9 @@ async function getByUser(req, res, next) {
   } catch (err) { return next(err); }
 }
 
-
+/* ============================================================
+ * "me" — perfil del usuario autenticado (sin permiso de módulo)
+ * ============================================================ */
 
 /** GET /profiles/me */
 async function getMine(req, res, next) {
@@ -129,7 +134,9 @@ async function updateMine(req, res, next) {
   } catch (err) { return next(err); }
 }
 
-
+/* ============================================================
+ * Edición por admin (requiere Perfiles+edit)
+ * ============================================================ */
 
 /** PUT /users/:id/profile */
 async function updateByUser(req, res, next) {

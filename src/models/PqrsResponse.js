@@ -1,4 +1,4 @@
-module.exports = (sequelize, DataTypes) => {
+﻿module.exports = (sequelize, DataTypes) => {
   const PqrsResponse = sequelize.define('PqrsResponse', {
     id: { type: DataTypes.INTEGER, primaryKey: true, autoIncrement: true },
     pqrs_id: { type: DataTypes.INTEGER, allowNull: false },
@@ -9,7 +9,7 @@ module.exports = (sequelize, DataTypes) => {
     tableName: 'pqrs_response',
     timestamps: true,
     createdAt: 'created_at',
-    updatedAt: false, // tu tabla solo tiene created_at
+    updatedAt: false,
   });
   return PqrsResponse;
 };

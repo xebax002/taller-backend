@@ -1,9 +1,12 @@
+// src/controllers/pqrs/response.controller.js
 const {
   Pqrs, PqrsResponse, User,
 } = require('../../models');
 const { ok, fail } = require('../../utils/response');
 
-
+/* ============================================================
+ * Helpers
+ * ============================================================ */
 
 /** Include estándar. */
 function responseInclude() {
@@ -46,7 +49,9 @@ async function getPqrsIfAllowed(pqrsId, auth, permissionContext) {
   return { pqrs, isAdmin, isCreator, isAssignee };
 }
 
-
+/* ============================================================
+ * GET /pqrs/:id/responses
+ * ============================================================ */
 async function list(req, res, next) {
   try {
     const pqrsId = Number(req.params.id);
@@ -79,7 +84,9 @@ async function list(req, res, next) {
   } catch (err) { return next(err); }
 }
 
-
+/* ============================================================
+ * POST /pqrs/:id/responses
+ * ============================================================ */
 async function create(req, res, next) {
   try {
     const pqrsId = Number(req.params.id);

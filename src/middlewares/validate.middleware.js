@@ -1,3 +1,4 @@
+// src/middlewares/validate.middleware.js
 function validate(schema, source = 'body') {
   return (req, res, next) => {
     try {

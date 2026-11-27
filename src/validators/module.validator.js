@@ -1,3 +1,4 @@
+// src/validators/module.validator.js
 const { z } = require('zod');
 
 const createModuleSchema = z.object({

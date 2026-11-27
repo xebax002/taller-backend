@@ -1,10 +1,16 @@
+// src/controllers/auth/auth.controller.js
 const { Op } = require('sequelize');
-const { User, UserRole, Role, UserStatus, Profile, DocumentType } = require('../../models');
+const {
+  User, UserRole, Role, UserStatus, Profile, DocumentType,
+} = require('../../models');
 const { comparePassword } = require('../../utils/password');
 const { signToken } = require('../../utils/jwt');
 const { ok, fail } = require('../../utils/response');
 
-// Roles activos del usuario
+/**
+ * Devuelve los roles ACTIVOS del usuario con sus datos de role.
+ * @param {number} user_id
+ */
 async function getActiveUserRoles(user_id) {
   return UserRole.findAll({
     where: { user_id, status_id: 1 }, // 1 = active
@@ -18,7 +24,9 @@ async function getActiveUserRoles(user_id) {
   });
 }
 
-// Formatear user_role
+/**
+ * Formato uniforme de un user_role para la respuesta.
+ */
 function formatUserRole(ur) {
   return {
     user_role_id: ur.id,
@@ -28,7 +36,10 @@ function formatUserRole(ur) {
   };
 }
 
-
+/**
+ * POST /api/v1/auth/login
+ * body: { username, password }
+ */
 async function login(req, res, next) {
   try {
     const { username, password } = req.body;

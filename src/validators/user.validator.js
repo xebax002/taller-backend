@@ -1,3 +1,4 @@
+// src/validators/user.validator.js
 const { z } = require('zod');
 
 // --- Esquema anidado de perfil ---

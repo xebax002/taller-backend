@@ -1,8 +1,9 @@
+// src/app.js
 const express = require('express');
 const helmet = require('helmet');
 const cors = require('cors');
 const morgan = require('morgan');
-const swaggerUi = require('swagger-ui-express');
+const swaggerUi = require('swagger-ui-express'); 
 const env = require('./config/env');
 const sequelize = require('./config/database');
 const swaggerSpec = require('./config/swagger');
@@ -12,6 +13,7 @@ const errorHandler = require('./middlewares/errorHandler');
 
 const app = express();
 
+// Middlewares globales
 app.use(helmet());
 app.use(cors());
 app.use(morgan(env.NODE_ENV === 'production' ? 'combined' : 'dev'));

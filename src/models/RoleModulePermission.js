@@ -1,4 +1,4 @@
-module.exports = (sequelize, DataTypes) => {
+﻿module.exports = (sequelize, DataTypes) => {
   const RoleModulePermission = sequelize.define('RoleModulePermission', {
     id: { type: DataTypes.INTEGER, primaryKey: true, autoIncrement: true },
     role_id: { type: DataTypes.INTEGER, allowNull: false },

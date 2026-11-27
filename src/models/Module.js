@@ -1,4 +1,4 @@
-module.exports = (sequelize, DataTypes) => {
+﻿module.exports = (sequelize, DataTypes) => {
   const Module = sequelize.define('Module', {
     id: { type: DataTypes.INTEGER, primaryKey: true, autoIncrement: true },
     name: { type: DataTypes.STRING(50), allowNull: false, unique: true },
@@ -6,8 +6,6 @@ module.exports = (sequelize, DataTypes) => {
     icon: { type: DataTypes.STRING(50) },
     description: { type: DataTypes.STRING(255) },
     is_active: { type: DataTypes.TINYINT(1), defaultValue: 1 },
-  }, {
-    tableName: 'module',
-  });
+  }, { tableName: 'module' });
   return Module;
 };
