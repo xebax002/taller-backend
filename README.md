@@ -1,26 +1,58 @@
-# Backend PQRS
+﻿# PQRS Backend
 
-Backend para el sistema de PQRS desarrollado con Node.js, Express, Sequelize y MySQL.
+API REST del sistema PQRS â€” Node.js + Express + Sequelize + MySQL.
 
 ## Requisitos
-- Node.js
-- MySQL (XAMPP)
 
-## Instalación y ejecución
-1. Instalar dependencias:
-```bash
-npm install
-```
+- Node.js >= 18
+- MySQL / MariaDB con la base `pqrs_system` volcada
 
-2. Iniciar el servidor:
-```bash
-npm run dev
-```
+## InstalaciÃ³n
 
-La documentación de Swagger se encuentra en:
-`http://localhost:3000/api-docs`
+1. `npm install`
+2. Copiar `.env.example` a `.env` y ajustar credenciales reales + `JWT_SECRET` (32+ chars)
+3. `npm run dev`
+4. Verificar: `http://localhost:3000/api/v1/health`
 
-## Usuarios de prueba
-- admin / admin123
-- juan / admin123
-- carlos / carlos123
+## Scripts
+
+| Comando         | DescripciÃ³n                          |
+| --------------- | ------------------------------------- |
+| `npm run dev` | Servidor en modo desarrollo (nodemon) |
+| `npm start`   | Servidor en modo producciÃ³n          |
+
+## Estado
+
+- [X] 1.1 Estructura y archivos base
+- [X] 1.2 Config (env + database)
+- [X] 1.3 app.js + server.js (health check)
+- [X] 1.4 Ajustes BD (is_internal + user_role_id)
+- [X] 1.5 Modelos Sequelize
+- [ ] 1.6 Utils + middlewares base
+- [ ] 1.7 Auth (login, me, select-role)
+- [ ] 1.8 Swagger + Postman + fix-seed
+
+
+
+# PQRS Backend API
+
+API REST del sistema PQRS (Peticiones, Quejas, Reclamos y Sugerencias) construida con Node.js, Express, Sequelize y MySQL.
+
+## ðŸš€ TecnologÃ­as
+
+- **Node.js** v18+ / **Express** 4
+- **Sequelize** (ORM) + **MySQL** / MariaDB
+- **JWT** para autenticaciÃ³n
+- **Zod** para validaciÃ³n de datos
+- **Swagger** para documentaciÃ³n
+
+## ðŸ› ï¸ InstalaciÃ³n
+
+1. `npm install`
+2. Copiar `.env.example` a `.env` y configurar credenciales.
+3. Ejecutar migraciones y seeds:
+   ```bash
+   npm run db:migrate      # Ajustes de tablas base (role_module_permission)
+   npm run fix:seed        # Resetea contraseÃ±as de admin/juan a 'admin123'
+   npm run seed:manager    # Crea rol manager y usuario 'carlos' (carlos123)
+   ```
