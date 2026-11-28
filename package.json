@@ -1,16 +1,15 @@
-﻿{
+{
   "name": "pqrs-backend",
   "version": "1.0.0",
   "description": "Backend del sistema PQRS - Node.js + Express + Sequelize + MySQL",
   "main": "src/server.js",
   "scripts": {
     "dev": "nodemon src/server.js",
-    "start": "node src/server.js",
-    "db:migrate": "C:\\xampp\\mysql\\bin\\mysql.exe -u root pqrs_system < db\\pqrs_system_2.sql",
-    "add:is-internal": "node scripts/add-is-internal.js",
-    "fix:seed": "node scripts/fix-seed.js",
-    "seed:base": "node scripts/seed-base.js",
-    "seed:manager": "node scripts/seed-manager-role.js"
+  "start": "node src/server.js",
+  "db:migrate": "C:\\xampp\\mysql\\bin\\mysql.exe -u root pqrs_system < db\\pqrs_system_2.sql",
+  "add:is-internal": "node scripts/add-is-internal.js",
+  "fix:seed": "node scripts/fix-seed.js",
+  "seed:manager": "node scripts/seed-manager-role.js"
   },
   "keywords": [
     "pqrs",
